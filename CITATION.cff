@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+type: software
+title: "DECO-EF: code for Decentralized Parameter-Free Online Learning with Compressed Gossip"
+authors:
+  - family-names: Ortega
+    given-names: Tomas
+    affiliation: "University of California, Irvine"
+  - family-names: Jafarkhani
+    given-names: Hamid
+    affiliation: "University of California, Irvine"
+repository-code: "https://github.com/TomasOrtega/DECO-EF"
+keywords:
+  - decentralized online learning
+  - parameter-free online learning
+  - coin betting
+  - compressed communication
+  - gossip
+preferred-citation:
+  type: article
+  title: "Decentralized Parameter-Free Online Learning with Compressed Gossip"
+  authors:
+    - family-names: Ortega
+      given-names: Tomas
+      affiliation: "University of California, Irvine"
+    - family-names: Jafarkhani
+      given-names: Hamid
+      affiliation: "University of California, Irvine"
+  journal: "arXiv preprint arXiv:2605.27831"
+  year: 2026
+  month: 5
+  url: "https://arxiv.org/abs/2605.27831"
+  doi: "10.48550/arXiv.2605.27831"
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2605.27831"
+      description: "arXiv abstract page"
+    - type: doi
+      value: "10.48550/arXiv.2605.27831"
+      description: "arXiv DOI"
