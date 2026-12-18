@@ -1,0 +1,17 @@
+{
+  "seed_count": 10,
+  "synthetic": {
+    "agents": 20,
+    "dimension": 16,
+    "rounds": 512,
+    "center_scale": 1.5,
+    "noise_std": 0.03
+  },
+  "certified": {
+    "agents": 4,
+    "dimension": 8,
+    "rounds": 128,
+    "bits_per_coordinate": 4
+  },
+  "potential": "exponential"
+}

@@ -1,0 +1,35 @@
+{
+  "datasets": [
+    "cadata",
+    "cpusmall",
+    "space_ga",
+    "abalone"
+  ],
+  "seed_count": 10,
+  "agents": 20,
+  "graph": "ring",
+  "gamma": 0.5,
+  "bits_per_coordinate": 5,
+  "baseline_radius": 1000000000000.0,
+  "epsilon": 1.0,
+  "methods": [
+    "dogd",
+    "dc_dogd",
+    "choco_sgd"
+  ],
+  "reference_methods": [
+    "deco_exp",
+    "deco_kt",
+    "uncompressed",
+    "centralized"
+  ],
+  "log10_eta_min": -2,
+  "log10_eta_max": 8,
+  "eta_count": 41,
+  "normalization": "Original feature columns projected onto the unit ball; raw targets; no intercept or column standardization.",
+  "selection": "Minimum mean final cumulative network loss across the same ten evaluation streams; ties choose the lower learning rate.",
+  "statistical_family": "All data-set, method, and rate comparisons of DECO-EF EXP minus baseline; exact two-sided paired sign-flip tests with Holm correction.",
+  "potential": "exponential",
+  "stream": "Ten independent seed permutations of all rows, retaining every complete twenty-agent round.",
+  "projection": "DOGD is unprojected. DC-DOGD and online CHOCO use the fixed radius 1e12."
+}

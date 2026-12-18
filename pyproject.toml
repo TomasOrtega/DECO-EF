@@ -1,0 +1,48 @@
+[project]
+name = "deco-experiments"
+version = "0.1.0"
+description = "Experiments for DECO-EF: decentralized parameter-free online learning with compressed gossip."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy>=1.25,<1.26",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "matplotlib>=3.8",
+    "pandas>=2.2",
+    "pyarrow>=15.0,<20",
+    "scipy>=1.11,<1.15",
+]
+rich = ["rich>=13.7"]
+parquet = ["pyarrow>=15.0,<20"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+deco-exp = "deco_experiments.cli:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["deco_experiments*"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

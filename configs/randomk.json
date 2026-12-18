@@ -1,0 +1,22 @@
+{
+  "candidate_order": [
+    8,
+    12
+  ],
+  "seed_count": 10,
+  "agents": 20,
+  "dimension": 16,
+  "rounds": 512,
+  "center_scale": 1.5,
+  "noise_std": 0.03,
+  "graph": "ring",
+  "gamma": 0.5,
+  "epsilon": 1.0,
+  "schedule": {
+    "kind": "constant",
+    "q": 1
+  },
+  "stability_regret_multiple": 10,
+  "selection": "Use the first candidate whose clipped and unclipped practical-step runs have finite traces and absolute final regret at most ten times max(1, absolute identity regret) on every paired seed. This is a numerical diagnostic, not a theorem guarantee.",
+  "potential": "exponential"
+}

@@ -1,0 +1,23 @@
+experiment: smoke
+output_root: outputs
+base:
+  seed: 0
+  max_rounds: 8
+  dataset:
+    name: synthetic
+    num_examples: 48
+    num_features: 6
+    num_clients: 4
+  graph:
+    name: ring
+  compressor:
+    name: topk
+    fraction: 0.5
+  algorithm:
+    name: deco_ef
+    potential:
+      name: shifted_exp
+    gamma: 1.0
+  schedule:
+    kind: constant
+    q: 1

@@ -1,0 +1,22 @@
+{
+  "agents": 20,
+  "dimension": 20,
+  "rounds": 3000,
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99],
+  "center_scale": 2.0,
+  "noise_std": 0.03,
+  "potential": "exponential",
+  "epsilon": 1.0,
+  "gamma": 0.5,
+  "schedule": {"type": "constant", "q": 1},
+  "comparator": "known_generating_unit_vector",
+  "variants": [
+    {"label": "complete_b3", "graph": {"name": "complete"}, "compressor": {"name": "uniform_quantization", "b": 3}},
+    {"label": "complete_b4", "graph": {"name": "complete"}, "compressor": {"name": "uniform_quantization", "b": 4}},
+    {"label": "complete_b5", "graph": {"name": "complete"}, "compressor": {"name": "uniform_quantization", "b": 5}},
+    {"label": "complete_b6", "graph": {"name": "complete"}, "compressor": {"name": "uniform_quantization", "b": 6}},
+    {"label": "complete_identity", "graph": {"name": "complete"}, "compressor": {"name": "identity"}},
+    {"label": "ring_b3", "graph": {"name": "ring"}, "compressor": {"name": "uniform_quantization", "b": 3}},
+    {"label": "grid_b3", "graph": {"name": "toroidal-grid", "rows": 4, "cols": 5}, "compressor": {"name": "uniform_quantization", "b": 3}}
+  ]
+}
