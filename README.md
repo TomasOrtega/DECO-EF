@@ -94,33 +94,31 @@ uv run --extra analysis python scripts/run_compression_diagnostic.py --workers 4
 
 **Figures and tables.** This step needs all four groups. With
 `--tables-only`, it skips the plots and does not need the diagnostic.
-`make_compression_diagnostic_assets.py` builds Fig. 3 alone.
+`make_compression_diagnostic_assets.py` builds only the compression and topology figure.
 
 ```sh
 uv run --extra analysis python scripts/make_paper_assets.py
 uv run --extra analysis python scripts/make_compression_diagnostic_assets.py
 ```
 
-### Paper figures and tables
+### Outputs
 
-Numbers follow the current version of the paper.
-
-| Paper item | Runner | Output |
+| Result | Runner | Output |
 | --- | --- | --- |
-| Fig. 2: learning-rate sensitivity on real data | `run_real_data.py` | `figures/real_regret.pdf` (full range: `figures/real_regret_full.pdf`) |
-| Fig. 3: compression and topology diagnostic | `run_compression_diagnostic.py` | `figures/compression_diagnostic.pdf` |
-| Fig. 4: certified schedule comparison | `run_synthetic_experiments.py --group certified` | `figures/certified_regret.pdf` |
-| Table V: final real-data network regret | `run_real_data.py` | `tables/real_table.tex` |
-| Table VI: schedule comparison | `run_synthetic_experiments.py --group certified` | `tables/certified_table.tex` |
-| Table VII: compressors and clipping | `run_synthetic_experiments.py --group synthetic`, then `run_randomk.py` | `tables/compressor_table.tex` |
+| Learning-rate sensitivity on real data | `run_real_data.py` | `figures/real_regret.pdf` (full range: `figures/real_regret_full.pdf`) |
+| Compression and topology diagnostic | `run_compression_diagnostic.py` | `figures/compression_diagnostic.pdf` |
+| Certified schedule comparison | `run_synthetic_experiments.py --group certified` | `figures/certified_regret.pdf` |
+| Final real-data network regret | `run_real_data.py` | `tables/real_table.tex` |
+| Schedule comparison | `run_synthetic_experiments.py --group certified` | `tables/certified_table.tex` |
+| Compressors and clipping | `run_synthetic_experiments.py --group synthetic`, then `run_randomk.py` | `tables/compressor_table.tex` |
 
 `make_paper_assets.py` builds every output listed above. It also writes
 `figures/real_time_regret.pdf`, which shows per-round regret over time at the
 selected rates. Its summary report, `results/real_data/paper_report.json`,
 holds the clipping counts and largest clipping corrections for the synthetic
 and real-data runs.
-The synthetic group also runs Random-4 (k = d/4). Table VII uses the Random-k
-runs from `run_randomk.py` instead.
+The synthetic group also runs Random-4 (k = d/4). The compressor table uses the
+Random-k runs from `run_randomk.py` instead.
 
 ## Notes
 
@@ -158,7 +156,7 @@ project onto a ball of radius 1e12. The gradient methods use
   where `H_t` is the t-th harmonic number. Its betting fraction is
   `tanh(x/t)`. Its identifier is `exponential`. The `shifted_exp` identifier
   keeps an older shifted variant that no paper result uses.
-- DECO-EF transmits only `C(state - tracker)`, as in Algorithm 1 of the paper.
+- DECO-EF transmits only `C(state - tracker)`, as in the paper's algorithm.
   Earlier versions of this code also added the compression residual to that
   difference, so the residual was counted twice. `tests/test_regressions.py`
   covers this case.
@@ -189,3 +187,7 @@ If you use this code, please cite:
 ```
 
 `CITATION.cff` has the same information in Citation File Format.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

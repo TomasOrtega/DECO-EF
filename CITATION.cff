@@ -10,6 +10,7 @@ authors:
     given-names: Hamid
     affiliation: "University of California, Irvine"
 repository-code: "https://github.com/TomasOrtega/DECO-EF"
+license: MIT
 keywords:
   - decentralized online learning
   - parameter-free online learning
